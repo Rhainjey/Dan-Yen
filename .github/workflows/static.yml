@@ -1,0 +1,54 @@
+name: Deploy wedding website to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare public invitation
+        run: |
+          mkdir -p _site
+          cp web/index.html web/style.css web/app.js _site/
+          cp -r web/assets _site/assets
+          touch _site/.nojekyll
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('_site/index.html')
+          html.write_text(html.read_text().replace('SUBMIT RSVP</button>', 'SEND RSVP BY EMAIL</button>').replace('class="form-status" id="form-status" aria-live="polite"></p>', 'class="form-status" id="form-status" aria-live="polite">Opens your email app. Please send the prepared message to complete your RSVP.</p>'))
+          js = Path('_site/app.js')
+          original = js.read_text()
+          marker = "form.addEventListener('submit',"
+          assert marker in original
+          js.write_text(original.split(marker, 1)[0] + """form.addEventListener('submit', e => {
+            e.preventDefault();
+            if (Date.now() >= new Date('2027-01-21T00:00:00+08:00').getTime()) {
+              status.textContent = 'The RSVP deadline has passed. Please contact the couple directly.';
+              return;
+            }
+            const d = Object.fromEntries(new FormData(form));
+            const body = ['Name: ' + d.name, 'Email: ' + d.email, 'Attending: ' + d.attending, 'Guests: ' + (d.attending === 'No' ? '0' : d.guests), 'Message: ' + (d.message || '')].join(String.fromCharCode(10));
+            status.textContent = 'Please send the prepared email to complete your RSVP. Your response is not submitted until you send it.';
+            window.location.href = 'mailto:bayeennn@gmail.com?subject=' + encodeURIComponent('Dan & Yen wedding RSVP') + '&body=' + encodeURIComponent(body);
+          });
+          """)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
