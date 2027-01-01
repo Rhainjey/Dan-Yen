@@ -4,64 +4,110 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f9f7f1"><title>Dan & Yen — Our Wedding</title>
 <link rel="stylesheet" href="style.css">
 <style>
-/* Dan & Yen: cinematic welcome, scoped to the opening only. */
-#envelope.welcome-gallery{box-sizing:border-box;position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:clamp(18px,5vw,64px);overflow:hidden;background:radial-gradient(ellipse at 45% 5%,#8c6c50 0%,#50362b 50%,#261b18 100%);color:#f6edda;font-family:Georgia,'Times New Roman',serif;transition:opacity .55s ease,transform .55s ease}
-#envelope.welcome-gallery[hidden]{display:none!important}
-#envelope.welcome-gallery.opening{opacity:0;transform:scale(1.025);pointer-events:none}
-.wg-panels{position:absolute;inset:12px;z-index:-1;pointer-events:none;border:1px solid #c6a47970;box-shadow:inset 0 0 0 7px #21161150,inset 0 0 0 9px #b898683a; background:repeating-linear-gradient(90deg,transparent 0 24.8%,#1e130f69 24.9% 25.2%,#9c775843 25.3% 25.5%,transparent 25.6% 50%)}
-.wg-card{width:min(100%,900px);display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:stretch;background:#f2e9d8;color:#3d2e24;border:1px solid #d0b790;box-shadow:0 24px 80px #130d0ba0;position:relative;padding:clamp(12px,2vw,23px);gap:clamp(12px,3vw,36px);animation:wg-enter 1.2s ease both}
-.wg-card::before{content:'';position:absolute;inset:6px;border:1px solid #b3986c70;pointer-events:none}
-.wg-frame{min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,1.5vw,15px);background:linear-gradient(135deg,#b5935c,#ead2a2 19%,#94734b 38%,#d3b47c 54%,#80603a 80%,#e2c89a);box-shadow:inset 0 0 0 2px #8c693e,inset 0 0 0 5px #e1c69880,0 5px 18px #482c2066}
-.wg-photos{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border:1px solid #63472e;background:#c1b5a0;box-shadow:inset 0 0 12px #3b281c}
-.wg-photos img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;animation:wg-photo 16s infinite;animation-delay:var(--delay);will-change:opacity,transform}
-.wg-photos img:first-child{opacity:1}.wg-photos img:nth-child(3){object-fit:contain;background:#e7e2d6}
-@keyframes wg-photo{0%{opacity:0;transform:scale(1.04)}4%{opacity:1}22%{opacity:1;transform:scale(1)}25%,100%{opacity:0;transform:scale(1)}}
-.wg-card[data-paused] .wg-photos img{animation-play-state:paused}
-.wg-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 12px;min-width:0}
-.wg-monogram{height:54px;width:54px;border:1px solid #947b55;outline:1px solid #947b554f;outline-offset:4px;border-radius:50%;display:grid;place-items:center;font-size:23px;letter-spacing:-3px;padding-right:3px;color:#6f5338;font-style:italic;margin:0 0 20px;line-height:1}
-.wg-kicker{font-family:Georgia,serif;font-size:11px;letter-spacing:.23em;text-transform:uppercase;margin:0 0 12px;color:#6f5338}
-.wg-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(46px,7vw,91px);line-height:.9;letter-spacing:-.075em;margin:0;color:#392a22;white-space:nowrap}
-.wg-copy h1 i{font-weight:400;font-size:.65em;letter-spacing:-.09em;color:#917044}
-.wg-rule{width:68%;height:1px;background:linear-gradient(90deg,transparent,#b79b72,transparent);margin:22px auto 16px}
-.wg-copy .wg-date{font-size:clamp(19px,3.2vw,31px);font-weight:400;letter-spacing:.1em;margin:0 0 6px;color:#4d392c}
-.wg-copy .wg-place{font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:0;color:#796048}
-.wg-copy .wg-fullnames{font-size:clamp(12px,1.7vw,15px);line-height:1.55;margin:20px 0;color:#514035}
-.wg-open{font-family:Georgia,serif;font-size:12px;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;background:#4e3729;color:#fff5e4;border:1px solid #4e3729;padding:15px 24px;min-height:48px;border-radius:0;cursor:pointer;transition:background .2s,color .2s;touch-action:manipulation}
-.wg-open:hover,.wg-open:focus-visible{background:#79583f;border-color:#79583f;outline:2px solid #a28765;outline-offset:4px}
-.wg-toggle{font:11px Georgia,serif;color:#715b47;background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer;padding:10px 6px;margin-top:3px}
-@keyframes wg-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:650px){#envelope.welcome-gallery{padding:18px 18px 24px}.wg-card{width:min(100%,420px);grid-template-columns:1fr;gap:0;padding:12px}.wg-frame{margin:0 auto;width:100%;max-width:320px;box-sizing:border-box}.wg-photos{aspect-ratio:4/4.25}.wg-copy{padding:18px 8px 5px}.wg-monogram{width:38px;height:38px;font-size:18px;margin-bottom:12px}.wg-kicker{font-size:10px;margin-bottom:8px}.wg-copy h1{font-size:clamp(43px,12vw,65px)}.wg-rule{margin:13px auto 11px}.wg-copy .wg-fullnames{margin:12px 0}.wg-toggle{min-height:44px;margin-top:0}.wg-open{padding:12px 20px;min-height:44px}}
-@media(prefers-reduced-motion:reduce){#envelope.welcome-gallery,.wg-card{animation:none;transition:none}.wg-photos img{animation:none;opacity:0;transform:none}.wg-photos img:first-child{opacity:1}.wg-toggle{display:none}}
+/* Overture-inspired original theatre welcome. All rules scoped to this introduction. */
+#envelope.ot-stage{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;min-height:100svh;overflow:hidden;box-sizing:border-box;background:radial-gradient(ellipse at 50% 28%,#8f353d 0%,#541b27 46%,#260b13 100%);color:#f9ecd8;padding:clamp(10px,2vw,26px);font-family:Georgia,'Times New Roman',serif;transition:opacity .55s ease,transform .55s ease}
+#envelope.ot-stage[hidden],#envelope.ot-stage [hidden]{display:none!important}
+#envelope.ot-stage.opening{opacity:0;transform:scale(1.015);pointer-events:none}
+.ot-stage::before{content:'';position:absolute;inset:10px;border:1px solid #d0ac7480;outline:1px solid #d0ac7434;outline-offset:5px;pointer-events:none;z-index:1}
+.ot-stage .ot-rim{position:absolute;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(90deg,#330c17 0%,#46121e 2.5%,#7d2936 5.8%,#511722 9%,#210811 12%,#330c17 16%);opacity:.58;box-shadow:inset 0 0 150px #100507}
+.ot-stage .ot-theatre{width:min(100%,530px);min-height:min(780px,calc(100svh - 52px));display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:2;padding:clamp(40px,9vh,78px) 22px 30px;box-sizing:border-box;gap:14px}
+.ot-stage .ot-curtain{position:absolute;top:0;bottom:0;width:51%;z-index:7;transition:transform 2.1s cubic-bezier(.65,.02,.24,1);pointer-events:none;background:linear-gradient(0deg,#25050d99,transparent 24%,#b44c4c22 58%,#34081155),repeating-linear-gradient(90deg,#370711 0%,#7d1b2d 3%,#a23c46 6%,#732333 10%,#4d1020 13%,#260810 16%,#4c1020 20%);box-shadow:inset 0 0 50px #17040c88,0 0 22px #120307d9}
+.ot-stage .ot-curtain.left{left:-1%;border-right:2px solid #c17967a0;transform-origin:left center}.ot-stage .ot-curtain.right{right:-1%;border-left:2px solid #c17967a0;transform-origin:right center;transform:scaleX(-1)}
+.ot-stage[data-raised] .ot-curtain.left{transform:translateX(-88%) scaleX(.70)}.ot-stage[data-raised] .ot-curtain.right{transform:translateX(88%) scaleX(-.70)}
+.ot-stage .ot-valance{position:absolute;z-index:8;top:-36px;left:0;right:0;height:clamp(92px,18vh,170px);pointer-events:none;display:flex;filter:drop-shadow(0 8px 10px #160207b0)}
+.ot-stage .ot-valance span{flex:1;position:relative;border-radius:0 0 49% 49%;background:repeating-radial-gradient(ellipse at 50% -15%,#340a13 0%,#7f2634 11%,#b14c50 15%,#681928 21%,#340a13 27%);border-bottom:3px solid #ae7754;box-shadow:inset 0 -5px 10px #21060e80;transform:scaleX(1.08)}
+.ot-stage .ot-closed{position:absolute;z-index:9;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:clamp(22px,6vw,40px);background:radial-gradient(ellipse at center,#25050f50 0%,transparent 66%);transition:opacity .55s;min-height:100%;box-sizing:border-box}
+.ot-stage[data-raised] .ot-closed{opacity:0;pointer-events:none;visibility:hidden}
+.ot-stage .ot-crest{margin:0 0 23px;width:65px;height:65px;border:1px solid #e4c58a;outline:1px solid #cbae7855;outline-offset:5px;border-radius:50%;display:grid;place-items:center;font-size:25px;letter-spacing:-3px;font-style:italic;color:#f1d5a1;line-height:1;background:#4a101a80;box-sizing:border-box}
+.ot-stage .ot-eyebrow{font-size:12px;letter-spacing:.25em;text-transform:uppercase;margin:0 0 12px;line-height:1.6}
+.ot-stage .ot-closed h1{color:#fff0d7;font:italic 400 clamp(58px,12vw,100px)/.98 Georgia,serif;letter-spacing:-.055em;text-shadow:0 4px 16px #16050b;margin:0 0 18px}
+.ot-stage .ot-closed .ot-day{font-size:17px;letter-spacing:.22em;margin:0 0 32px;color:#f3d9ad}
+.ot-stage .ot-primary{min-height:48px;min-width:180px;border:1px solid #dfbe83;background:#f1e0bd;color:#451424;padding:13px 20px;font:12px/1.4 Georgia,serif;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 15px #21081155;transition:background .15s,transform .15s;touch-action:manipulation;border-radius:0}
+.ot-stage .ot-primary:hover,.ot-stage .ot-primary:focus-visible{background:#fff2d8;outline:2px solid #e4c18b;outline-offset:3px;transform:translateY(-1px)}
+.ot-stage .ot-sub{background:transparent;border:none;border-radius:0;min-height:44px;color:#f1dbbb;padding:10px 12px;cursor:pointer;font:13px Georgia,serif;text-decoration:underline;text-underline-offset:4px;touch-action:manipulation}
+.ot-stage .ot-sub:focus-visible{outline:2px solid #e8c887;outline-offset:2px}
+.ot-stage .ot-card{position:relative;display:grid;place-items:center;width:100%;padding:10px;box-sizing:border-box;overflow:hidden;border-radius:48% 48% 7px 7px / 24% 24% 7px 7px;background:linear-gradient(130deg,#88683a,#e7d0a1 12%,#c19b60 22%,#f5e4b8 35%,#a77d41 57%,#d9bc7f 70%,#7d562c);box-shadow:0 0 0 1px #8e693f,0 0 0 4px #3c1b1b,0 0 0 5px #c5a06d,0 20px 45px #18060e9c}
+.ot-stage .ot-card::before{content:'';position:absolute;inset:4px;z-index:1;pointer-events:none;border:1px solid #f5dfaa;border-radius:inherit}
+.ot-stage .ot-inset{padding:clamp(45px,8vh,74px) 20px 24px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;min-height:min(470px,62svh);box-sizing:border-box;border-radius:inherit;background:radial-gradient(ellipse at 50% 20%,#fffaf1 2%,#f4ebd7 60%,#d7c5a5 100%);color:#4d322e;box-shadow:inset 0 0 0 1px #8b6941,inset 0 0 20px #a78b6240;overflow:hidden}
+.ot-stage .ot-inset::after{content:'';position:absolute;inset:7px;border:1px solid #ab8f5e70;border-radius:inherit;pointer-events:none}
+.ot-stage .ot-inset .ot-crest{width:46px;height:46px;font-size:20px;color:#795e3d;border-color:#9d7949;background:transparent;margin-bottom:20px;outline-color:#ae915363}
+.ot-stage .ot-title{color:#4b2329;font:italic 400 clamp(53px,11vw,82px)/.92 Georgia,'Times New Roman',serif;letter-spacing:-.075em;margin:4px 0 14px;white-space:nowrap}
+.ot-stage .ot-title i{font-size:.58em;font-weight:400;color:#9b7745;letter-spacing:-.08em}
+.ot-stage .ot-names{font-size:14px;line-height:1.6;margin:0 0 18px;color:#5d4637}
+.ot-stage .ot-divider{display:flex;align-items:center;gap:8px;width:min(76%,250px);margin:3px 0 15px;color:#ac8350;font-size:11px}.ot-stage .ot-divider::before,.ot-stage .ot-divider::after{content:'';height:1px;background:#b99a6d;flex:1}
+.ot-stage .ot-date{font-size:clamp(23px,5vw,34px);letter-spacing:.12em;color:#54332d;line-height:1.2;margin:0 0 8px;font-weight:400}
+.ot-stage .ot-place{font-size:11px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;margin:0;color:#796044}
+.ot-stage .ot-announcement{width:100%;animation:ot-fade 1s both}
+.ot-stage .ot-gallery{width:100%;text-align:center;animation:ot-fade 1s both}
+.ot-stage .ot-gallery-title{font:italic 400 clamp(40px,8vw,56px)/1 Georgia,serif;letter-spacing:-.04em;color:#f6dfbf;margin:0 0 20px;text-shadow:0 3px 10px #20040c}
+.ot-stage .ot-photo-frame{position:relative;box-sizing:border-box;width:min(82%,340px);margin:0 auto 24px;transform:rotate(-3deg);padding:10px 10px 28px;background:#f2e5ce;box-shadow:0 16px 32px #16050cbd;outline:1px solid #c5a77a}
+.ot-stage .ot-photo-box{position:relative;width:100%;aspect-ratio:4/4.4;background:#cabfaa;overflow:hidden}
+.ot-stage .ot-photo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transform:scale(1.035);transition:opacity .65s ease,transform 2.8s ease;pointer-events:none}
+.ot-stage .ot-photo-box img.ot-active{opacity:1;transform:scale(1)}.ot-stage .ot-photo-box img:nth-child(3){object-fit:contain;background:#e7e2d6}
+.ot-stage .ot-caption{font-style:italic;font-size:13px;margin:8px 0 0;color:#574238;min-height:17px}
+.ot-stage .ot-gallery .ot-day{font-size:21px;letter-spacing:.18em;margin:0 0 7px;color:#f7e3c3}.ot-stage .ot-gallery .ot-location{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px;color:#e3c6a2}.ot-stage .ot-gallery .ot-message{font-size:15px;margin:0 0 5px;color:#fbecd6}
+.ot-stage .ot-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;z-index:3;text-align:center;width:100%}.ot-stage .ot-controls .ot-primary{flex-basis:min-content}.ot-stage .ot-controls .ot-secondary-row{flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap}
+.ot-stage .ot-closed .ot-skip{margin-top:10px}
+@keyframes ot-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){#envelope.ot-stage{padding:8px}.ot-stage .ot-theatre{min-height:calc(100svh - 16px);padding:75px 24px 14px;gap:12px}.ot-stage .ot-card{padding:8px}.ot-stage .ot-inset{min-height:405px;padding:44px 14px 22px}.ot-stage .ot-title{font-size:clamp(48px,13vw,68px)}.ot-stage .ot-inset .ot-crest{margin-bottom:11px}.ot-stage .ot-names{margin-bottom:13px}.ot-stage .ot-controls .ot-sub{font-size:12px;padding:10px 9px}.ot-stage .ot-photo-frame{width:min(83%,290px)}.ot-stage .ot-photo-box{aspect-ratio:4/4.3}.ot-stage .ot-valance{height:100px}}
+@media(max-height:720px) and (max-width:520px){.ot-stage .ot-theatre{padding-top:65px}.ot-stage .ot-inset{min-height:360px;padding-top:35px}.ot-stage .ot-photo-frame{width:min(74%,240px)}.ot-stage .ot-gallery-title{font-size:40px;margin-bottom:15px}.ot-stage .ot-gallery .ot-message{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#envelope.ot-stage,.ot-stage *{animation:none!important;transition:none!important}.ot-stage[data-raised] .ot-curtain.left{transform:translateX(-100%)}.ot-stage[data-raised] .ot-curtain.right{transform:translateX(100%)}}
 </style>
 </head>
 <body>
-<section id="envelope" class="welcome-gallery" aria-label="Dan and Yen's wedding welcome">
-  <div class="wg-panels" aria-hidden="true"></div>
-  <div class="wg-card" id="welcome-card">
-    <div class="wg-frame">
-      <div class="wg-photos" aria-label="Wedding photographs and ceremony illustration">
-        <img src="assets/wedding-01.jpg" alt="Dan and Yen embracing by the water" style="--delay:0s" fetchpriority="high">
-        <img src="assets/wedding-02.jpg" alt="Dan and Yen holding hands" style="--delay:4s">
-        <img src="assets/wedding-03.jpg" alt="Illustration of the Metropolitan Cathedral of the Immaculate Conception" style="--delay:8s">
-        <img src="assets/wedding-04.jpg" alt="A close-up of Dan and Yen" style="--delay:12s">
-      </div>
+<section id="envelope" class="ot-stage" aria-label="Dan and Yen's theatrical wedding welcome">
+  <div class="ot-rim" aria-hidden="true"></div>
+  <div class="ot-theatre">
+    <div class="ot-announcement" id="ot-announcement" hidden>
+      <div class="ot-card"><div class="ot-inset">
+        <div class="ot-crest" aria-label="D and N monogram">D N</div>
+        <p class="ot-eyebrow">The wedding of</p>
+        <h2 class="ot-title">Dan <i>&amp;</i> Yen</h2>
+        <p class="ot-names">Louis Daniel Kwan<br>&amp;<br>Renee May Edullantes</p>
+        <div class="ot-divider" aria-hidden="true">✦</div>
+        <p class="ot-date">30 · 01 · 2027</p>
+        <p class="ot-place">Ozamiz City, Philippines</p>
+      </div></div>
     </div>
-    <div class="wg-copy">
-      <div class="wg-monogram" aria-label="D and N">D N</div>
-      <p class="wg-kicker">Together with their families</p>
-      <h1>Dan <i>&amp;</i> Yen</h1>
-      <p class="wg-fullnames">Louis Daniel Kwan<br>&amp;<br>Renee May Edullantes</p>
-      <div class="wg-rule" aria-hidden="true"></div>
-      <p class="wg-date">30 · 01 · 2027</p>
-      <p class="wg-place">Ozamiz City, Philippines</p>
-      <div class="wg-rule" aria-hidden="true"></div>
-      <button class="wg-open" id="open" aria-label="Open wedding invitation">Open invitation</button>
-      <button class="wg-toggle" type="button" id="welcome-pause" aria-pressed="false">Pause slideshow</button>
+    <div class="ot-gallery" id="ot-gallery" hidden>
+      <h2 class="ot-gallery-title">A day to remember</h2>
+      <div class="ot-photo-frame"><div class="ot-photo-box">
+        <img src="assets/wedding-01.jpg" alt="Dan and Yen embracing by the water" class="ot-active" fetchpriority="high">
+        <img src="assets/wedding-02.jpg" alt="Dan and Yen holding hands">
+        <img src="assets/wedding-03.jpg" alt="Illustration of the Metropolitan Cathedral of the Immaculate Conception">
+        <img src="assets/wedding-04.jpg" alt="Dan and Yen sharing a tender moment">
+      </div><p class="ot-caption" id="ot-caption">Dan &amp; Yen</p></div>
+      <p class="ot-day">30 · 01 · 2027</p><p class="ot-location">Ozamiz City, Philippines</p>
+      <p class="ot-message">We would love to celebrate with you.</p>
     </div>
+    <div id="ot-controls" class="ot-controls" hidden>
+      <button class="ot-primary" id="open" aria-label="Open wedding invitation">View invitation</button>
+      <div class="ot-secondary-row"><button class="ot-sub" id="ot-next" type="button">Next scene</button><button class="ot-sub" id="ot-pause" type="button" aria-pressed="false">Pause animation</button><button class="ot-sub" id="ot-replay" type="button">Replay intro</button></div>
+    </div>
+  </div>
+  <div class="ot-curtain left" aria-hidden="true"></div><div class="ot-curtain right" aria-hidden="true"></div>
+  <div class="ot-valance" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="ot-closed" id="ot-closed">
+    <div class="ot-crest" aria-label="D and N monogram">D N</div>
+    <p class="ot-eyebrow">Together with their families</p><h1>Dan &amp; Yen</h1><p class="ot-day">30 · 01 · 2027</p>
+    <button class="ot-primary" id="ot-begin" type="button">Open the curtains</button>
+    <button class="ot-sub ot-skip" id="ot-skip" type="button">Skip to invitation</button>
   </div>
 </section>
 <script>
-(function(){const pause=document.getElementById('welcome-pause'),card=document.getElementById('welcome-card');pause.addEventListener('click',()=>{const paused=card.toggleAttribute('data-paused');pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'Play slideshow':'Pause slideshow';});})();
+(function(){
+const stage=document.getElementById('envelope'),closed=document.getElementById('ot-closed'),announce=document.getElementById('ot-announcement'),gallery=document.getElementById('ot-gallery'),controls=document.getElementById('ot-controls'),begin=document.getElementById('ot-begin'),skip=document.getElementById('ot-skip'),next=document.getElementById('ot-next'),pause=document.getElementById('ot-pause'),replay=document.getElementById('ot-replay'),open=document.getElementById('open'),caption=document.getElementById('ot-caption'),photos=[...gallery.querySelectorAll('img')],reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let scene=0,index=0,paused=reduced,timer=0;
+const captions=['Dan & Yen','Hand in hand','Metropolitan Cathedral','Dan & Yen'];
+function cancel(){clearTimeout(timer);timer=0;}
+function setPaused(value){paused=value;pause.setAttribute('aria-pressed',String(value));pause.textContent=value?'Play animation':'Pause animation';}
+function photo(i){index=i;photos.forEach((el,n)=>{el.classList.toggle('ot-active',n===i);el.setAttribute('aria-hidden',String(n!==i));});caption.textContent=captions[i];next.textContent=i===photos.length-1?'Replay photos':'Next photo';}
+function schedule(){cancel();if(paused||stage.hidden||scene===0)return;if(scene===1)timer=setTimeout(showGallery,6500);else if(index<photos.length-1)timer=setTimeout(()=>{photo(index+1);schedule();},3300);}
+function showGallery(){cancel();scene=2;announce.hidden=true;gallery.hidden=false;photo(0);schedule();}
+function start(){cancel();scene=1;stage.setAttribute('data-raised','');closed.inert=true;closed.setAttribute('aria-hidden','true');announce.hidden=false;gallery.hidden=true;controls.hidden=false;next.textContent='Next scene';setPaused(reduced);next.focus({preventScroll:true});schedule();}
+function reset(){cancel();scene=0;stage.removeAttribute('data-raised');closed.inert=false;closed.removeAttribute('aria-hidden');announce.hidden=true;gallery.hidden=true;controls.hidden=true;photo(0);setPaused(reduced);begin.focus({preventScroll:true});}
+begin.addEventListener('click',start);skip.addEventListener('click',()=>{controls.hidden=false;open.click();});next.addEventListener('click',()=>{if(scene===1)showGallery();else{photo((index+1)%photos.length);schedule();}});pause.addEventListener('click',()=>{setPaused(!paused);schedule();});replay.addEventListener('click',reset);open.addEventListener('click',cancel);document.addEventListener('DOMContentLoaded',()=>document.getElementById('close').addEventListener('click',reset));
+})();
 </script>
 <main id="invitation" hidden>
 <section class="hero photo" id="top">
