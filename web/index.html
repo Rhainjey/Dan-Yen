@@ -87,6 +87,39 @@
 @media(max-height:690px){.ot-stage .ot-theatre{padding-top:72px;gap:9px}.ot-stage .ot-inset{min-height:340px;padding-top:35px}.ot-stage .ot-valance{height:85px}.ot-stage .ot-photo-frame{width:min(72%,230px)}}
 @media(prefers-reduced-motion:reduce){.ot-stage .ot-fly,.ot-stage .ot-curtain,.ot-stage .ot-inset>*{transition:none!important;animation:none!important}.ot-stage[data-raised] .ot-curtain.left{transform:translateX(-100%)}.ot-stage[data-raised] .ot-curtain.right{transform:translateX(100%)}}
 
+
+/* Photographic velvet and fixed-size, compositor-only stage animation. */
+#envelope.ot-stage{height:100vh;height:100svh;min-height:0;max-height:none;padding:0;overflow:hidden;--velvet-photo:url('assets/velvet-curtain.webp')}
+.ot-stage .ot-theatre{height:100%;min-height:0;width:min(100%,530px);padding:clamp(80px,14svh,142px) 24px 14px;justify-content:center;gap:10px;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.ot-stage .ot-theatre::-webkit-scrollbar{display:none}
+.ot-stage .ot-announcement,.ot-stage .ot-gallery{flex-shrink:0}
+.ot-stage .ot-card{max-width:440px}
+.ot-stage .ot-inset{min-height:clamp(300px,54svh,515px);padding:clamp(30px,7svh,62px) 12px 16px}
+.ot-stage .ot-title{font-size:clamp(48px,11vw,83px)}
+.ot-stage .ot-controls{flex-shrink:0}
+.ot-stage .ot-rim{background:linear-gradient(90deg,#0902088c,transparent 25%,transparent 75%,#0902088c),radial-gradient(ellipse at 50% 40%,#b9494d30,#14040db0),var(--velvet-photo);background-size:cover;background-position:center;opacity:1;box-shadow:inset 0 0 90px #19070e88}
+.ot-stage .ot-fly{background-image:linear-gradient(180deg,#16060922,transparent 45%,#280a1266),var(--velvet-photo);background-size:cover,100% 100%;background-position:center;inset:0 -1% -2%;border:none;border-radius:0;box-shadow:none;transform:translate3d(0,0,0);will-change:transform;transition:transform 3.5s cubic-bezier(.37,0,.18,1);backface-visibility:hidden}
+.ot-stage[data-raised] .ot-fly{transform:translate3d(0,-103%,0)}
+.ot-stage .ot-curtain,.ot-stage .ot-curtain.right{background-image:linear-gradient(110deg,#23050d55,transparent 45%,#3b0b1580),var(--velvet-photo);background-size:cover,cover;background-position:center;box-shadow:none;filter:none;transition:transform 3.3s cubic-bezier(.37,0,.18,1);will-change:transform;backface-visibility:hidden;transform:translate3d(0,0,0)}
+.ot-stage .ot-curtain.left,.ot-stage[data-raised] .ot-curtain.left{clip-path:ellipse(100% 96% at 0% 1%)}
+.ot-stage .ot-curtain.right,.ot-stage[data-raised] .ot-curtain.right{clip-path:ellipse(100% 96% at 100% 1%)}
+.ot-stage[data-raised] .ot-curtain.left{transform:translate3d(-83%,0,0)}
+.ot-stage[data-raised] .ot-curtain.right{transform:translate3d(83%,0,0)}
+.ot-stage .ot-valance span{background-image:repeating-radial-gradient(ellipse at 50% -35%,#1e060d88 0%,#7c233533 9%,#f4b9a722 13%,#54142266 19%,#2d0d17aa 25%),var(--velvet-photo);background-size:cover;background-position:center;border-bottom:1px solid #aa625066}
+.ot-stage .ot-closed{justify-content:flex-end;padding:0 22px max(28px,env(safe-area-inset-bottom));background:transparent;gap:5px;pointer-events:none;transition:opacity .45s ease}
+.ot-stage .ot-closed button{pointer-events:auto}
+.ot-stage .ot-closed .ot-primary{border-radius:50%;width:54px;height:54px;min-width:0;padding:0;display:grid;place-items:center;background:#471322a6;border:1px solid #e5cba8;color:#fff0db;font-size:18px;letter-spacing:0;box-shadow:0 4px 17px #09010655}
+.ot-stage .ot-closed .ot-skip{margin-top:0;text-shadow:0 2px 5px #14060b}
+.ot-stage .ot-closed .ot-crest,.ot-stage .ot-closed h1,.ot-stage .ot-closed .ot-eyebrow,.ot-stage .ot-closed .ot-day{display:none!important}
+.ot-stage .ot-inset > *{animation:none;opacity:0;transform:translateY(7px)}
+.ot-stage[data-lettering] .ot-inset > *{animation:ot-letter-in .8s ease both;animation-delay:calc(var(--order,0)*.44s)}
+.ot-stage[data-scene='gallery'] .ot-rim{background-image:radial-gradient(ellipse at 50% 45%,#1e050d05 0%,#200711ae 69%,#12040dcc 100%),var(--velvet-photo)}
+.ot-stage .ot-photo-frame{width:min(76%,300px)}.ot-stage .ot-photo-box{aspect-ratio:4/4.3}.ot-stage .ot-gallery-title{font-family:var(--script,Georgia,serif);font-size:clamp(36px,8vw,56px);margin-bottom:12px}
+.ot-stage .ot-photo-frame::after{width:48px;height:24px;border-width:4px;border-radius:55% 45% 50% 30%;bottom:5px;right:-10px}
+.ot-stage .ot-gallery .ot-day{font-size:18px}.ot-stage .ot-gallery .ot-location{font-size:11px}
+@media(max-height:760px){.ot-stage .ot-theatre{padding-top:clamp(60px,11svh,95px);gap:7px}.ot-stage .ot-inset{min-height:clamp(285px,51svh,360px);padding-top:35px}.ot-stage .ot-inset .ot-crest{margin-bottom:10px;width:35px;height:35px}.ot-stage .ot-title{font-size:clamp(45px,11vw,69px);margin:2px 0 9px}.ot-stage .ot-names{font-size:12px;margin-bottom:8px}.ot-stage .ot-divider{margin:2px 0 7px}.ot-stage .ot-date{font-size:22px;padding:4px 10px}.ot-stage .ot-photo-frame{width:min(68%,230px);margin-bottom:13px}.ot-stage .ot-gallery-title{margin-bottom:12px}.ot-stage .ot-gallery .ot-message{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ot-stage .ot-fly,.ot-stage .ot-curtain{transition:none!important}.ot-stage[data-lettering] .ot-inset>*{opacity:1;transform:none;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -124,25 +157,25 @@
   <div class="ot-curtain left" aria-hidden="true"></div><div class="ot-curtain right" aria-hidden="true"></div>
   <div class="ot-valance" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="ot-closed" id="ot-closed">
-    <div class="ot-crest" aria-label="D and Y monogram">D Y</div>
-    <p class="ot-eyebrow">Together with their families</p><h1>Dan &amp; Yen</h1><p class="ot-day">30 · 01 · 2027</p>
-    <button class="ot-primary" id="ot-begin" type="button">Open the curtains</button>
+    <button class="ot-primary" id="ot-begin" type="button" aria-label="Open the curtains"><span aria-hidden="true">▶</span></button>
     <button class="ot-sub ot-skip" id="ot-skip" type="button">Skip to invitation</button>
   </div>
 </section>
 <script>
 (function(){
 const stage=document.getElementById('envelope'),closed=document.getElementById('ot-closed'),announce=document.getElementById('ot-announcement'),gallery=document.getElementById('ot-gallery'),controls=document.getElementById('ot-controls'),begin=document.getElementById('ot-begin'),skip=document.getElementById('ot-skip'),next=document.getElementById('ot-next'),pause=document.getElementById('ot-pause'),replay=document.getElementById('ot-replay'),open=document.getElementById('open'),caption=document.getElementById('ot-caption'),photos=[...gallery.querySelectorAll('img')],reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let scene=0,index=0,paused=reduced,timer=0;
+let scene=0,index=0,paused=reduced,timer=0,phaseTimer=0,autostart=0,transitioning=false;
 const captions=['Dan & Yen','Hand in hand','Metropolitan Cathedral','Dan & Yen'];
+const duration=reduced?0:3600;
 function cancel(){clearTimeout(timer);timer=0;}
+function clearPhase(){clearTimeout(phaseTimer);phaseTimer=0;clearTimeout(autostart);transitioning=false;}
 function setPaused(value){paused=value;pause.setAttribute('aria-pressed',String(value));pause.textContent=value?'Play animation':'Pause animation';}
 function photo(i){index=i;photos.forEach((el,n)=>{el.classList.toggle('ot-active',n===i);el.setAttribute('aria-hidden',String(n!==i));});caption.textContent=captions[i];next.textContent=i===photos.length-1?'Replay photos':'Next photo';}
-function schedule(){cancel();if(paused||stage.hidden||scene===0)return;if(scene===1)timer=setTimeout(showGallery,11000);else if(index<photos.length-1)timer=setTimeout(()=>{photo(index+1);schedule();},4100);}
-function showGallery(){cancel();scene=2;announce.hidden=true;gallery.hidden=false;photo(0);schedule();}
-function start(){cancel();scene=1;stage.setAttribute('data-raised','');closed.inert=true;closed.setAttribute('aria-hidden','true');announce.hidden=false;gallery.hidden=true;controls.hidden=false;next.textContent='Next scene';setPaused(reduced);next.focus({preventScroll:true});schedule();}
-function reset(){cancel();scene=0;stage.removeAttribute('data-raised');closed.inert=false;closed.removeAttribute('aria-hidden');announce.hidden=true;gallery.hidden=true;controls.hidden=true;photo(0);setPaused(reduced);begin.focus({preventScroll:true});}
-begin.addEventListener('click',start);skip.addEventListener('click',()=>{controls.hidden=false;open.click();});next.addEventListener('click',()=>{if(scene===1)showGallery();else{photo((index+1)%photos.length);schedule();}});pause.addEventListener('click',()=>{setPaused(!paused);schedule();});replay.addEventListener('click',reset);open.addEventListener('click',cancel);document.addEventListener('DOMContentLoaded',()=>document.getElementById('close').addEventListener('click',reset));
+function schedule(){cancel();if(paused||stage.hidden||scene===0||transitioning)return;if(scene===1)timer=setTimeout(showGallery,12600);else if(index<photos.length-1)timer=setTimeout(()=>{photo(index+1);schedule();},3900);}
+function showGallery(){if(scene!==1||transitioning)return;cancel();transitioning=true;controls.inert=true;stage.removeAttribute('data-raised');phaseTimer=setTimeout(()=>{scene=2;stage.removeAttribute('data-lettering');stage.dataset.scene='gallery';announce.hidden=true;gallery.hidden=false;photo(0);stage.setAttribute('data-raised','');phaseTimer=setTimeout(()=>{transitioning=false;controls.inert=false;schedule();},duration);},duration);}
+function start(){if(scene!==0||transitioning)return;clearPhase();cancel();scene=1;transitioning=true;stage.dataset.scene='announcement';closed.inert=true;closed.setAttribute('aria-hidden','true');announce.hidden=false;gallery.hidden=true;controls.hidden=false;controls.inert=true;next.textContent='Next scene';setPaused(reduced);stage.setAttribute('data-raised','');phaseTimer=setTimeout(()=>{transitioning=false;stage.setAttribute('data-lettering','');controls.inert=false;schedule();},duration);}
+function reset(){cancel();clearPhase();scene=0;stage.removeAttribute('data-raised');stage.removeAttribute('data-lettering');stage.removeAttribute('data-scene');closed.inert=false;closed.removeAttribute('aria-hidden');announce.hidden=true;gallery.hidden=true;controls.hidden=true;controls.inert=false;photo(0);setPaused(reduced);begin.focus({preventScroll:true});}
+begin.addEventListener('click',start);skip.addEventListener('click',()=>{cancel();clearPhase();controls.hidden=false;open.click();});next.addEventListener('click',()=>{if(transitioning)return;if(scene===1)showGallery();else{photo((index+1)%photos.length);schedule();}});pause.addEventListener('click',()=>{setPaused(!paused);schedule();});replay.addEventListener('click',reset);open.addEventListener('click',()=>{cancel();clearPhase();});document.addEventListener('DOMContentLoaded',()=>document.getElementById('close').addEventListener('click',reset));
 })();
 </script>
 <main id="invitation" hidden>
